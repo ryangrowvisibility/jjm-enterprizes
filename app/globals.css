@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  --paper: oklch(0.965 0.012 80);
+  --paper-2: oklch(0.93 0.015 80);
+  --ink: oklch(0.17 0.015 250);
+  --ink-2: oklch(0.34 0.015 250);
+  --steel: oklch(0.48 0.11 235);
+  --oak: oklch(0.5 0.08 58);
+  --pop: oklch(0.66 0.16 40);
+  --rule: oklch(0.82 0.018 80);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-steel: var(--steel);
+  --color-oak: var(--oak);
+  --color-pop: var(--pop);
+  --color-rule: var(--rule);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  background: var(--paper) !important;
+  color: var(--ink);
+}
+
+body {
+  background: var(--paper) !important;
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 12px;
+  z-index: 999;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 14px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.skip-link:focus { left: 12px; }
+
+.dash-rule {
+  border-top: 1.5px dashed var(--rule);
+}
+
+.sticker {
+  background: var(--pop);
+  color: var(--paper);
+  padding: 6px 12px;
+  display: inline-block;
+  transform: rotate(-2deg);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.chip {
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 6px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  background: var(--paper);
+}
+
+.marker {
+  background-image: linear-gradient(transparent 60%, color-mix(in oklch, var(--pop) 30%, transparent) 60%);
+  background-repeat: no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; }
+}
